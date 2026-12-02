@@ -20,7 +20,7 @@ function Index() {
     setItems(current => [...current, ...images.map(file => ({ id: crypto.randomUUID(), file, preview: URL.createObjectURL(file), product: "", color: "", chassis: "", labelType: "CONFERIR" as const }))]);
     setActiveTab("list");
   };
-  const updateItem = (id: string, field: keyof LabelItem, value: string) => setItems(current => current.map(item => item.id === id ? { ...item, [field]: value } : item));
+  const updateItem = (id: string, field: "product" | "color" | "chassis" | "labelType", value: string) => setItems(current => current.map(item => item.id === id ? { ...item, [field]: value } : item));
   const removeItem = (id: string) => setItems(current => { const target = current.find(item => item.id === id); if (target) URL.revokeObjectURL(target.preview); return current.filter(item => item.id !== id); });
   const visibleItems = useMemo(() => items.filter(item => [item.file.name, item.product, item.color, item.chassis].join(" ").toLowerCase().includes(query.toLowerCase())), [items, query]);
   const readyCount = items.filter(item => item.product && item.color && item.chassis && item.labelType !== "CONFERIR").length;
