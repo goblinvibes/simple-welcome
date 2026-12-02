@@ -2,38 +2,64 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>TagID — Leitor de etiquetas</title>
+<meta name="theme-color" content="#101827"><title>TagID — Leitor inteligente de etiquetas</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364d;--muted:#91a2b8;--blue:#55a7ff;--green:#4bd5a0}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364d;--muted:#91a2b8;--blue:#55a7ff;--green:#4bd5a0;--yellow:#f5c45e;--red:#ff817b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fb;font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{width:min(760px,100%);margin:auto;padding:28px 18px 48px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:34px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#64b6ff,#2867d7);display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:0 8px 24px #1766ca55}.brand h1{font-size:22px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
-h2{font-size:25px;margin:0 0 8px}.intro{color:var(--muted);margin:0 0 24px;line-height:1.5}
-.upload{border:1.5px dashed #45617f;border-radius:20px;padding:30px 18px;text-align:center;background:#111e30;cursor:pointer;display:block}.upload:focus-within,.upload:hover{border-color:var(--blue)}.upload-icon{font-size:34px}.upload strong{display:block;margin:10px 0 4px}.upload small{color:var(--muted)}
-input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px}button{border:0;border-radius:12px;padding:13px 18px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:var(--blue);color:#071525;flex:1}.secondary{background:#26364d;color:#eaf2fc}.primary:disabled{opacity:.4;cursor:not-allowed}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section-head h3{margin:0;font-size:16px}.muted{color:var(--muted);font-size:13px}
+main{width:min(850px,100%);margin:auto;padding:25px 16px 48px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:30px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#64b6ff,#2867d7);display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:0 8px 24px #1766ca55}.brand h1{font-size:22px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+h2{font-size:25px;margin:0 0 8px}.intro{color:var(--muted);margin:0 0 22px;line-height:1.5}
+.upload{border:1.5px dashed #45617f;border-radius:20px;padding:28px 16px;text-align:center;background:#111e30;cursor:pointer;display:block}.upload:hover{border-color:var(--blue)}.upload-icon{font-size:34px}.upload strong{display:block;margin:10px 0 4px}.upload small{color:var(--muted)}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 24px}button{border:0;border-radius:12px;padding:13px 17px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:var(--blue);color:#071525;flex:1}.secondary{background:#26364d;color:#eaf2fc}.primary:disabled,.secondary:disabled{opacity:.4;cursor:not-allowed}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 0 12px}.section-head h3{margin:0;font-size:16px}.muted{color:var(--muted);font-size:13px}
 #photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}.photo{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.photo img{width:100%;height:105px;object-fit:cover;display:block}.photo span{display:block;padding:7px;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.remove{position:absolute;right:6px;top:6px;background:#101827dd;color:white;padding:4px 8px;border-radius:8px}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:490px;font-size:13px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;background:#162337}td input{width:100%;min-width:90px;background:#0b1422;color:white;border:1px solid var(--line);border-radius:7px;padding:8px}
-.notice{margin-top:16px;padding:12px 14px;border-radius:12px;background:#17283a;color:#a9bfd8;font-size:12px;line-height:1.5}.empty{color:var(--muted);text-align:center;padding:24px;border:1px solid var(--line);border-radius:14px}
-@media(min-width:600px){main{padding-top:42px}.upload{padding:42px}}
-</style></head>
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted);font-weight:600;background:#162337}td input{width:100%;min-width:90px;background:#0b1422;color:white;border:1px solid var(--line);border-radius:7px;padding:9px}td input.needs-review{border-color:var(--yellow)}.status{font-size:11px;white-space:nowrap}.ok{color:var(--green)}.review{color:var(--yellow)}
+.notice,#progress{margin-top:14px;padding:12px 14px;border-radius:12px;background:#17283a;color:#a9bfd8;font-size:12px;line-height:1.5}#progress[hidden],#results[hidden]{display:none}.bar{height:6px;background:#26364d;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}.empty{color:var(--muted);text-align:center;padding:24px;border:1px solid var(--line);border-radius:14px}
+@media(min-width:600px){main{padding-top:38px}.upload{padding:38px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
 <body><main>
 <header class="brand"><div class="logo">T</div><div><h1>TagID</h1><p>Leitura e organização de etiquetas</p></div></header>
-<h2>Transforme etiquetas em planilha</h2><p class="intro">Envie as fotos das etiquetas. O TagID organiza os dados para você exportar.</p>
-<label class="upload" for="files"><span class="upload-icon">📷</span><strong>Toque para selecionar as fotos</strong><small>Escolha uma ou várias imagens da galeria ou dos arquivos</small><input id="files" type="file" accept="image/*" multiple></label>
-<div class="actions"><button class="secondary" id="clear" disabled>Limpar fotos</button><button class="primary" id="process" disabled>Preparar planilha</button></div>
+<h2>Transforme etiquetas em planilha</h2><p class="intro">Envie fotos das etiquetas. O TagID vai procurar automaticamente modelo, chassi e cor.</p>
+<label class="upload" for="files"><span class="upload-icon">📷</span><strong>Toque para fotografar ou selecionar fotos</strong><small>Você pode escolher várias etiquetas de uma vez</small><input id="files" type="file" accept="image/*" capture="environment" multiple></label>
+<div class="actions"><button class="secondary" id="clear" disabled>Limpar fotos</button><button class="primary" id="process" disabled>✨ Ler etiquetas</button></div>
+<div id="progress" hidden><span id="progressText">Preparando leitura...</span><div class="bar"><i id="bar"></i></div></div>
 <div class="section-head"><h3>Fotos selecionadas</h3><span class="muted" id="count">0 fotos</span></div><div id="photos"><div class="empty" style="grid-column:1/-1">Suas fotos aparecerão aqui.</div></div>
-<div id="results" hidden><div class="section-head"><h3>Dados das etiquetas</h3><span class="muted">Revise antes de exportar</span></div><div class="table-wrap"><table><thead><tr><th>Imagem</th><th>Modelo</th><th>Chassi</th><th>Cor</th></tr></thead><tbody id="rows"></tbody></table></div><div class="actions"><button class="primary" id="export">Baixar planilha CSV</button></div></div>
-<div class="notice">Protótipo de interface: nesta primeira versão, as fotos são selecionadas e exibidas no navegador. A leitura automática por IA/OCR dos campos modelo, chassi e cor ainda precisa ser conectada; os campos da tabela podem ser preenchidos e revisados antes da exportação.</div>
+<div id="results" hidden><div class="section-head"><h3>Resultado da leitura</h3><span class="muted" id="resultCount"></span></div><p class="muted">Confira apenas os campos marcados como “Conferir”. Você pode corrigir diretamente na tabela.</p><div class="table-wrap"><table><thead><tr><th>Foto</th><th>Modelo</th><th>Chassi</th><th>Cor</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div><div class="actions"><button class="primary" id="export">Baixar planilha CSV</button></div></div>
+<div class="notice">A leitura acontece no navegador com OCR. O TagID procura os campos Model, Frame No. e Color e ignora peso, Carton No. e outros códigos. Fotos difíceis ou campos não reconhecidos ficam marcados para conferência. É necessário estar conectado à internet para carregar o mecanismo de leitura na primeira utilização.</div>
 </main>
 <script>
-const picker=document.querySelector('#files'),photos=document.querySelector('#photos'),count=document.querySelector('#count'),processBtn=document.querySelector('#process'),clearBtn=document.querySelector('#clear'),results=document.querySelector('#results'),rows=document.querySelector('#rows');
-let files=[];
+const picker=document.querySelector('#files'),photos=document.querySelector('#photos'),count=document.querySelector('#count'),processBtn=document.querySelector('#process'),clearBtn=document.querySelector('#clear'),results=document.querySelector('#results'),rows=document.querySelector('#rows'),progress=document.querySelector('#progress'),progressText=document.querySelector('#progressText'),bar=document.querySelector('#bar');
+let files=[],records=[];
 function render(){photos.innerHTML='';count.textContent=files.length+' foto'+(files.length===1?'':'s');processBtn.disabled=!files.length;clearBtn.disabled=!files.length;
 if(!files.length){photos.innerHTML='<div class="empty" style="grid-column:1/-1">Suas fotos aparecerão aqui.</div>';results.hidden=true;return}
 files.forEach((f,i)=>{const u=URL.createObjectURL(f),el=document.createElement('div');el.className='photo';el.innerHTML='<button class="remove" aria-label="Remover foto">×</button><img alt=""><span></span>';el.querySelector('img').src=u;el.querySelector('span').textContent=f.name;el.querySelector('button').onclick=()=>{files.splice(i,1);render()};photos.append(el)})}
 picker.addEventListener('change',e=>{files.push(...Array.from(e.target.files).filter(f=>f.type.startsWith('image/')));picker.value='';render()});
-clearBtn.onclick=()=>{files=[];render()};
-processBtn.onclick=()=>{rows.innerHTML='';files.forEach(f=>{const tr=document.createElement('tr');[f.name,'','',''].forEach((v,i)=>{const td=document.createElement('td');if(i===0)td.textContent=v;else{const input=document.createElement('input');input.placeholder=['Modelo','Chassi','Cor'][i-1];input.setAttribute('aria-label',input.placeholder);td.append(input)}tr.append(td)});rows.append(tr)});results.hidden=false;results.scrollIntoView({behavior:'smooth',block:'start'})};
-document.querySelector('#export').onclick=()=>{const data=[['Imagem','Modelo','Chassi','Cor'],...Array.from(rows.children).map(tr=>Array.from(tr.children).map(td=>td.querySelector('input')?.value??td.textContent))];const csv=data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tagid-etiquetas.csv';a.click();URL.revokeObjectURL(url)};
+clearBtn.onclick=()=>{files=[];records=[];render();progress.hidden=true};
+function clean(s){return s.replace(/^[\s:;=|_-]+|[\s:;=|_-]+$/g,'').replace(/\s+/g,' ').trim()}
+function parseLabel(text){
+ const lines=text.split(/\n/).map(clean).filter(Boolean),joined=lines.join('\n');
+ const after=(label)=>{const re=new RegExp(label+'\\s*[:：]?\\s*([^\\n]+)','i');const m=joined.match(re);if(m)return clean(m[1]);for(let i=0;i<lines.length;i++)if(new RegExp('^'+label+'\\b','i').test(lines[i])&&lines[i+1])return clean(lines[i+1]);return ''};
+ let model=after('Model'),color=after('Color'),frame='';
+ model=model.replace(/\b(Color|Frame\s*No\.?|N\.?W|G\.?W|Carton\s*No\.?).*$/i,'').trim();
+ color=color.replace(/\b(Frame\s*No\.?|N\.?W|G\.?W|Carton\s*No\.?).*$/i,'').trim();
+ const fm=joined.match(/(?:Frame\s*No\.?\s*[:：]?\s*)([A-Z0-9]{10,22})/i);
+ if(fm)frame=fm[1].replace(/[^A-Z0-9]/gi,'');
+ if(!frame){const candidates=lines.map(x=>x.replace(/[^A-Z0-9]/gi,'')).filter(x=>/^(?=.*\d)[A-Z0-9]{14,18}$/.test(x));if(candidates.length)frame=candidates[0]}
+ model=model.replace(/^(Model)\s*/i,'').trim();color=color.replace(/^(Color)\s*/i,'').trim();
+ if(model.length>30||/^(Color|Frame|N\.?W|G\.?W)/i.test(model))model='';
+ if(color.length>30||/^(Frame|N\.?W|G\.?W)/i.test(color))color='';
+ return {model,frame,color,raw:text};
+}
+function addCell(tr,value,placeholder,missing){const td=document.createElement('td'),input=document.createElement('input');input.value=value||'';input.placeholder=placeholder;input.setAttribute('aria-label',placeholder);if(missing)input.classList.add('needs-review');td.append(input);return td}
+function showRecords(){rows.innerHTML='';records.forEach((r,i)=>{const tr=document.createElement('tr'),name=document.createElement('td');name.textContent=r.name;tr.append(name);tr.append(addCell(tr,r.model,'Modelo',!r.model));tr.append(addCell(tr,r.frame,'Chassi',!r.frame));tr.append(addCell(tr,r.color,'Cor',!r.color));const status=document.createElement('td');status.className='status '+(r.model&&r.frame&&r.color?'ok':'review');status.textContent=r.model&&r.frame&&r.color?'Lido':'Conferir';tr.append(status);rows.append(tr)});document.querySelector('#resultCount').textContent=records.length+' etiqueta(s)';results.hidden=false}
+processBtn.onclick=async()=>{if(!files.length)return;processBtn.disabled=true;clearBtn.disabled=true;progress.hidden=false;records=[];results.hidden=true;
+try{if(!window.Tesseract)throw new Error('Não foi possível carregar o leitor OCR. Verifique sua conexão e tente novamente.');
+for(let i=0;i<files.length;i++){progressText.textContent='Lendo etiqueta '+(i+1)+' de '+files.length+'...';bar.style.width=Math.round(i/files.length*100)+'%';
+const out=await Tesseract.recognize(files[i],'eng',{logger:m=>{if(m.status==='recognizing text')progressText.textContent='Lendo etiqueta '+(i+1)+' de '+files.length+' — '+Math.round((m.progress||0)*100)+'%'}});
+records.push({name:files[i].name,...parseLabel(out.data.text)});bar.style.width=Math.round((i+1)/files.length*100)+'%'}
+showRecords();progressText.textContent='Leitura concluída. Confira os campos sinalizados.';
+}catch(err){progressText.textContent='Erro na leitura: '+err.message;console.error(err)}
+finally{processBtn.disabled=false;clearBtn.disabled=false}};
+document.querySelector('#export').onclick=()=>{const data=[['Imagem','Modelo','Chassi','Cor','Status'],...Array.from(rows.children).map(tr=>{const inputs=tr.querySelectorAll('input'),vals=Array.from(inputs).map(x=>x.value.trim());return [tr.children[0].textContent,...vals,vals.every(Boolean)?'Lido':'CONFERIR']})];const csv=data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tagid-etiquetas.csv';a.click();URL.revokeObjectURL(url)};
 </script></body></html>
