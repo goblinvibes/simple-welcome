@@ -78,3 +78,38 @@ body{background:#212121;color:#ececec}
 .ai-status{background:#34302a;color:#e2cf9d;border:1px solid #5b4b25}
 .ai-confidence{color:#e2bc4c}
 @media(max-width:600px){.sidebar{background:#171717;border-color:#343434}}
+
+
+/* TagID — interface minimalista */
+.sidebar{width:205px;padding:24px 14px;background:#171717;border-color:#333}
+.brand{padding:0 8px 38px;font-size:22px}
+.workspace-label,.sidebar-bottom,.topbar,.eyebrow,.subtitle,.header-stat,.side-info,.page-footer{display:none!important}
+.nav-item{font-size:12px;padding:12px 10px}
+.nav-item svg{flex-shrink:0}
+.page-content{max-width:900px;padding:54px 42px 36px}
+.welcome-row{margin-bottom:28px}
+.welcome-row h1{font-size:32px;letter-spacing:-1px}
+.scan-layout{display:flex;flex-direction:column;gap:14px;max-width:720px;margin:0 auto}
+.upload-card{min-height:300px;border:1px solid #49402b;border-radius:18px;background:#242424;padding:32px 20px}
+.upload-icon{width:62px;height:62px;border-radius:18px;background:#3a3018;color:#e0b83f}
+.upload-card h2{font-size:21px;margin-bottom:4px}
+.upload-card>p{font-size:12px;margin:5px 0 18px;color:#aaa}
+.upload-divider,.drop-hint,.supported-formats{display:none}
+.primary-button{border-radius:11px;padding:14px 22px;font-size:13px}
+.ai-action-panel{margin:0;border:1px solid #55451f;border-radius:14px;background:#2c271b;padding:14px 16px}
+.ai-action-panel strong{font-size:13px}
+.ai-action-panel small{font-size:10px}
+.scan-ai-action{max-width:720px}
+.recent-panel{border-radius:12px;background:#242424;border-color:#414141}
+.list-panel{border:1px solid #414141;border-radius:16px;background:#242424;padding:18px}
+@media(max-width:600px){
+ .sidebar{height:58px;padding:0 14px}
+ .brand{padding:0;font-size:20px}
+ .nav-item{font-size:0;margin-left:auto}
+ .page-content{padding:30px 16px 22px}
+ .welcome-row{margin-bottom:20px}
+ .welcome-row h1{font-size:27px}
+ .upload-card{min-height:270px}
+ .scan-layout{gap:12px}
+ .ai-action-panel{padding:13px}
+}
