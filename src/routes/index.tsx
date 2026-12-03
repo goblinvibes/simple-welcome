@@ -4,7 +4,7 @@ import { Search, FileSpreadsheet, ImagePlus, X, Tag, ScanLine, MapPin, Layers3, 
 import { analyzeLabelImage } from "../lib/analyze-label";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "TagID — Identifique suas etiquetas" }, { name: "description", content: "Leia, organize e identifique etiquetas com o TagID." }] }),
+  head: () => ({ meta: [{ title: "NADO TAG — Identifique suas etiquetas" }, { name: "description", content: "Leia, organize e identifique etiquetas com o NADO TAG." }] }),
   component: Index,
 });
 
@@ -68,16 +68,16 @@ function Index() {
 
   return <main className="tagid-shell">
     <aside className="sidebar">
-      <a className="brand" href="/" aria-label="TagID início"><span className="brand-mark"><Tag size={22} strokeWidth={2.5}/></span><span>Tag<span className="brand-accent">ID</span></span></a>
+      <a className="brand" href="/" aria-label="NADO TAG início"><span className="brand-mark"><Tag size={22} strokeWidth={2.5}/></span><span>Tag<span className="brand-accent">ID</span></span></a>
       <div className="workspace-label">ESPAÇO DE TRABALHO</div>
       <button className={`nav-item ${activeTab === "scan" ? "active" : ""}`} onClick={() => setActiveTab("scan")}><ScanLine size={18}/> Ler etiquetas</button>
       <button className={`nav-item ${activeTab === "list" ? "active" : ""}`} onClick={() => setActiveTab("list")}><Layers3 size={18}/> Etiquetas selecionadas <span className="nav-count">{items.length}</span></button>
-      <div className="sidebar-bottom"><div className="privacy-icon"><CheckCircle2 size={16}/></div><div><strong>Privacidade em primeiro lugar</strong><small>As fotos são enviadas ao serviço de IA para análise e não são armazenadas pelo TagID.</small></div></div>
+      <div className="sidebar-bottom"><div className="privacy-icon"><CheckCircle2 size={16}/></div><div><strong>Privacidade em primeiro lugar</strong><small>As fotos são enviadas ao serviço de IA para análise e não são armazenadas pelo NADO TAG.</small></div></div>
     </aside>
     <section className="main-area">
       <header className="topbar"><div className="breadcrumb">Workspace <span>/</span> {activeTab === "scan" ? "Leitura de etiquetas" : "Etiquetas selecionadas"}</div><div className="topbar-right"><span className="status-dot"/> IA visual · análise de etiquetas</div></header>
       <div className="page-content">
-        <div className="welcome-row"><div><div className="eyebrow"><Sparkles size={14}/> TAGID</div><h1>{activeTab === "scan" ? "Identifique suas etiquetas." : "Etiquetas selecionadas"}</h1><p className="subtitle">{activeTab === "scan" ? "" : ""}</p></div><div className="header-stat"><span>{items.length.toString().padStart(2,"0")}</span><small>FOTOS ADICIONADAS</small></div></div>
+        <div className="welcome-row"><div><div className="eyebrow"><Sparkles size={14}/> NADO TAG</div><h1>{activeTab === "scan" ? "Identifique suas etiquetas." : "Etiquetas selecionadas"}</h1><p className="subtitle">{activeTab === "scan" ? "" : ""}</p></div><div className="header-stat"><span>{items.length.toString().padStart(2,"0")}</span><small>FOTOS ADICIONADAS</small></div></div>
         {activeTab === "scan" ? <div className="scan-layout">
           <div className="upload-card"><div className="upload-icon"><ScanLine size={25}/></div><h2>Adicionar etiquetas</h2><p>Fotografe ou selecione as etiquetas.</p><button className="primary-button" onClick={() => inputRef.current?.click()}><ImagePlus size={18}/> Selecionar fotos</button><input ref={inputRef} className="hidden-input" type="file" accept="image/*" multiple onChange={event => { addFiles(event.target.files); event.currentTarget.value = ""; }}/><div className="upload-divider"><span>IA VISUAL</span></div><div className="drop-hint"><BrainCircuit size={16}/> A IA procura os três campos diretamente na imagem</div><div className="supported-formats"></div></div>
           <div className="side-info"><div className="info-card"><div className="info-card-icon"><Tag size={18}/></div><div><strong>O que a IA identifica</strong><p>Model · Color · Frame No.<br/>Ignora peso, caixa e QR Code.</p></div></div><div className="info-card"><div className="info-card-icon purple"><FileSpreadsheet size={18}/></div><div><strong>Planilha organizada</strong><p>Modelo, Cor e Chassi — uma linha por foto.</p></div></div><div className="tip-card"><CircleHelp size={17}/><p>Se a IA não tiver certeza, o campo fica vazio para conferência. Nenhum dado é inventado.</p></div></div>
@@ -92,7 +92,7 @@ function Index() {
           </article>)}</div>}
           <div className="export-bar"><div><strong>{readyCount} de {items.length} registros identificados</strong><small>Confira os dados antes de exportar.</small></div><button className="primary-button" disabled><FileSpreadsheet size={18}/> Gerar planilha .xlsx</button></div>
         </div>}
-        <footer className="page-footer"><span>TagID © 2026</span><span><MapPin size={13}/> Identifique. Organize. Encontre.</span></footer>
+        <footer className="page-footer"><span>NADO TAG © 2026</span><span><MapPin size={13}/> Identifique. Organize. Encontre.</span></footer>
       </div>
     </section>
   </main>;
