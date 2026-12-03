@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>TagID — Leitor inteligente de etiquetas</title>
+<meta name="theme-color" content="#101827"><title>NADO TAG — Leitor inteligente de etiquetas</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364d;--muted:#91a2b8;--blue:#55a7ff;--green:#4bd5a0;--yellow:#f5c45e;--red:#ff817b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fb;font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -19,14 +19,14 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
 <body><main>
-<header class="brand"><div class="logo">T</div><div><h1>TagID</h1><p>Leitura e organização de etiquetas</p></div></header>
-<h2>Transforme etiquetas em planilha</h2><p class="intro">Envie fotos das etiquetas. O TagID vai procurar automaticamente modelo, chassi e cor.</p>
+<header class="brand"><div class="logo">T</div><div><h1>NADO TAG</h1><p>Leitura e organização de etiquetas</p></div></header>
+<h2>Transforme etiquetas em planilha</h2><p class="intro">Envie fotos das etiquetas. O NADO TAG vai procurar automaticamente modelo, chassi e cor.</p>
 <label class="upload" for="files"><span class="upload-icon">📷</span><strong>Toque para adicionar fotos</strong><small>O iPhone permitirá escolher câmera, galeria ou arquivos</small><input id="files" type="file" accept="image/*" multiple></label>
 <div class="actions"><button class="secondary" id="clear" disabled>Limpar fotos</button><button class="primary" id="process" disabled>✨ Ler etiquetas</button></div>
 <div id="progress" hidden><span id="progressText">Preparando leitura...</span><div class="bar"><i id="bar"></i></div></div>
 <div class="section-head"><h3>Fotos selecionadas</h3><span class="muted" id="count">0 fotos</span></div><div id="photos"><div class="empty" style="grid-column:1/-1">Suas fotos aparecerão aqui.</div></div>
-<div id="results" hidden><div class="section-head"><h3>Resultado da leitura</h3><span class="muted" id="resultCount"></span></div><p class="muted">O TagID preenche os dados automaticamente. Campos não reconhecidos aparecem como “Não identificado”.</p><div class="table-wrap"><table><thead><tr><th>Foto</th><th>Modelo</th><th>Chassi</th><th>Cor</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div><div class="actions"><button class="primary" id="export">Baixar planilha CSV</button></div></div>
-<div class="notice">A leitura acontece no navegador com OCR. O TagID procura os campos Model, Frame No. e Color e ignora peso, Carton No. e outros códigos. Fotos difíceis ou campos não reconhecidos ficam marcados para conferência. É necessário estar conectado à internet para carregar o mecanismo de leitura na primeira utilização.</div>
+<div id="results" hidden><div class="section-head"><h3>Resultado da leitura</h3><span class="muted" id="resultCount"></span></div><p class="muted">O NADO TAG preenche os dados automaticamente. Campos não reconhecidos aparecem como “Não identificado”.</p><div class="table-wrap"><table><thead><tr><th>Foto</th><th>Modelo</th><th>Chassi</th><th>Cor</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div><div class="actions"><button class="primary" id="export">Baixar planilha CSV</button></div></div>
+<div class="notice">A leitura acontece no navegador com OCR. O NADO TAG procura os campos Model, Frame No. e Color e ignora peso, Carton No. e outros códigos. Fotos difíceis ou campos não reconhecidos ficam marcados para conferência. É necessário estar conectado à internet para carregar o mecanismo de leitura na primeira utilização.</div>
 </main>
 <script>
 const picker=document.querySelector('#files'),photos=document.querySelector('#photos'),count=document.querySelector('#count'),processBtn=document.querySelector('#process'),clearBtn=document.querySelector('#clear'),results=document.querySelector('#results'),rows=document.querySelector('#rows'),progress=document.querySelector('#progress'),progressText=document.querySelector('#progressText'),bar=document.querySelector('#bar');
