@@ -113,3 +113,27 @@ body{background:#212121;color:#ececec}
  .scan-layout{gap:12px}
  .ai-action-panel{padding:13px}
 }
+
+
+/* TESTE VISUAL — tema vermelho TagID */
+:root{color-scheme:dark;background:#240b0b}
+body{background:#240b0b;color:#f5eeee}
+.sidebar{background:#190707;border-color:#542020}
+.brand-mark,.privacy-icon,.upload-icon,.info-card-icon{background:#4a1717;color:#ff7777}
+.brand-accent,.eyebrow,.header-stat span,.text-button,.ai-confidence{color:#ff6969}
+.nav-item.active{background:#4a1717;color:#ff8585}
+.nav-count{background:#321010;border-color:#713030;color:#ffc0c0}
+.topbar{background:#240b0b;border-color:#542020}
+.upload-card,.info-card,.recent-panel,.list-panel,.label-card{background:#321010;border-color:#713030}
+.upload-card{border-color:#a13a3a}
+.upload-card h2,.welcome-row h1,.info-card strong,.recent-panel strong,.file-name,.export-bar strong{color:#fff0f0}
+.primary-button{background:#d52f3b;color:#fff;box-shadow:0 3px 10px #0007}
+.primary-button:hover{background:#f04450;color:#fff}
+.tip-card{background:#3b1b12;border-color:#87432d;color:#ff9a72}
+.tip-card p{color:#f0b7a3}
+.search-box,.label-card-body input,.label-card-body select{background:#250b0b;border-color:#713030;color:#fff}
+.outline-button{background:#321010;border-color:#914040;color:#ff9999}
+.ai-action-panel{background:#3a1116;border-color:#87313c}
+.ai-action-panel strong{color:#ff9aa3}
+.ai-status{background:#3a171b;border-color:#87313c;color:#ffc1c6}
+@media(max-width:600px){.sidebar{background:#190707;border-color:#542020}}
