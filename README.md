@@ -1,4 +1,4 @@
-# TagID
+# NADO TAG
 
 Aplicativo web mobile-first para fotografar ou selecionar etiquetas e extrair **Modelo, Cor e Chassi**.
 
@@ -25,7 +25,7 @@ A IA deve extrair somente:
 - `Color`: valor ao lado do rótulo Color.
 - `Frame No.`: número impresso abaixo do código de barras na linha Frame No.
 
-Ela também classifica etiqueta branca como K-03 e amarela como C2. Campos incertos ficam vazios para conferência. Fotos são enviadas ao provedor de IA para análise; o TagID não as salva em um banco de dados nesta versão.
+Ela também classifica etiqueta branca como K-03 e amarela como C2. Campos incertos ficam vazios para conferência. Fotos são enviadas ao provedor de IA para análise; o NADO TAG não as salva em um banco de dados nesta versão.
 
 ## Segurança
 
